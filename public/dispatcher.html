@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель диспетчера</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand">Ремонтная служба — Диспетчер</span>
+            <div>
+                <span class="text-white me-3" id="userName"></span>
+                <button class="btn btn-outline-light btn-sm" id="logoutBtn">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Управление заявками</h5>
+                        <div class="d-flex">
+                            <select class="form-select form-select-sm me-2" id="statusFilter" style="width: 200px;">
+                                <option value="">Все статусы</option>
+                                <option value="new">Новые</option>
+                                <option value="assigned">Назначенные</option>
+                                <option value="in_progress">В работе</option>
+                                <option value="done">Выполненные</option>
+                                <option value="canceled">Отменённые</option>
+                            </select>
+                            <button class="btn btn-light btn-sm" id="refreshBtn">🔄</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Клиент</th>
+                                        <th>Телефон</th>
+                                        <th>Адрес</th>
+                                        <th>Проблема</th>
+                                        <th>Статус</th>
+                                        <th>Мастер</th>
+                                        <th>Дата</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <tr>
+                                        <td colspan="9" class="text-center">Загрузка...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="assignModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Назначить мастера</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Заявка #<span id="assignRequestId"></span></p>
+                    <select class="form-select" id="masterSelect">
+                        <option value="">Выберите мастера...</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="confirmAssignBtn">Назначить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

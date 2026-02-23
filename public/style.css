@@ -1,0 +1,52 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.table th {
+    background-color: #f8f9fa;
+}
+
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-new {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.status-assigned {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-in_progress {
+    background-color: #d1e7dd;
+    color: #0a3622;
+}
+
+.status-done {
+    background-color: #d3d3d3;
+    color: #2b2b2b;
+}
+
+.status-canceled {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.btn-sm {
+    margin: 0 2px;
+}
+
+.modal-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
